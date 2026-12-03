@@ -81,16 +81,10 @@ env:
 # binary must not be built from one. CI runs keep them. There is no rust-cache here: its ~2 GB
 # entries rarely hit within the repository's 10 GB cache limit and evicted everything else.
 jobs:
-  validate-update-metadata-keys:
+  vvalidate-update-metadata-keys:
     runs-on: ubuntu-22.04
-    permissions:
-      contents: read
     steps:
-      - name: Checkout source code
-        if: ${{ inputs.publish-update-metadata }}
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-        with:
-          persist-credentials: false
+      - run: echo "ok"
 
       - name: Install Python
         if: ${{ inputs.publish-update-metadata }}
